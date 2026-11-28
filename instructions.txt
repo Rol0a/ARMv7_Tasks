@@ -1,0 +1,69 @@
+This file works as an instruction look-up and self explainer on what each of the tool-chain commands actually does.
+
+The GNU GCC is a suite of compilers that translates high-level source code into low-level machine code. The pipeline
+goes something like:
+
+Source Code (C)  > PreProcessing (Conversion to Assembly .i) > Assembly Code .s > Assembler (Conversion to object files .o) >
+Linking (Conversion to .elf) > Executable and Linkable format > Dissasembling into .bin and .lst
+
+The ELF File is not Machine code just yet, that part is missing a linker to the actual processor of the machine that
+we would use, but as we don't we leave it like that. HOWEVER, the elf file can be disassembled into two, a binary
+program file (.bin) and a Dissasembled Code (.lst) that lets us optimize what we actually do. 
+
+Within the tool-chain, we want to look at the parts that matter the most: Preprocessed C files, Assembly Files,
+Object Files, Preprocessed Machine Files. 
+
+For this matter, we actually have the respective commands on the GNU toolbox. But let's start by what optimization 
+levels mean, as it's what drives the GCC.
+
+An optimization level is the amount of processes that the compiler can apply to the source code, in this case we've
+got several levels, but the tasks mostly center around level 0 and level 2. 
+O0 - Disables most optimization the compiler has. It keeps most of the C statements and local variables
+get stack storage, with more explicit information that directly relates to the basic C code.
+O1 - Applies basic set of optimizations
+O2 - Applies broader optimizations, it enable passes that remove unnecesary work and generate more 
+efficiente instructions. It makes the code "smarter" by reducing intermmediate steps. 
+
+Comment: This is why establishments like "static", "volatile" matter, they tell the compiler that a 
+value will (or will not) change and so the O2 level just generates less instructions for the assembly
+code. 
+
+#Pick-Up list
+1. Obtaining Pre-Processed C files
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -O0 -E filename.c -o filename-O0.i
+##arm-none-eabi-ggc: arm (identifies target processor) none (indicates that the target has no conventional OS so bare-metal) eabi (Embedded Application Binary Interface) gcc (identifies the tool)
+##-mcpu=cortex-m4: generates code for Cortex-M4
+##-mthumb: Generates instructions using the Thumb Instruction set (standard for Cortex-M architecture)
+##-mfpu=fpv4-sp-d16: specifies the Floating-Point Unit architecture (each architecture has a different floating-point architecture and it tells how the processor handles floating-point opperations)
+##-mfloat-abi=hard Establishes the corresponding floating-point calling convention
+##-O0 establishes level of optimization
+##-E: means stop after preprocessing to the assigned filename.c file
+
+2. Producing assembly files
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -O0 -S filename.c -o filename-O0.s
+##Pretty much the same thing. This just generates the desired assembly code
+##-S: means stop after generating Assembly files. 
+
+3. Producing object files
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -O0 -c filename.c -o filename-O0.o
+##Same thing, this just generates objectfiles
+
+4. Linking object files to a final ELF
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -O0 filename-O0.o --specs=nosys.specs -Wl,-Map=app-O0.map -o app-O0.elf
+##Same as before, we just generate the elf files that we will decompose later. 
+##--specs=nosys.specs: selects a bare-metal-oriented system-call configuration
+##-Wl, -Map=app-O0.map: Requesta the linker map file
+##-o app-O0.elf: gives out the output elf filename.
+
+5. Disassembling ELF files
+arm-none-eabi-objdump -drz filename-O0.o > filename-O0-disassembly.txt
+arm-none-eabi-objdump -drz app-O0.elf > app-O0-disassembly.txt
+##objdump: reads the binaries and displays their machine instructions in assembly
+##-drz: d (disassembles code sections) r (shows relocation records) z (displays runs of zero bytes)
+
+6. Inspecting items and functions
+arm-none-eabi-nm -n filename-O0.o > filename-O0-symbols.txt
+arm-none-eabi-nm -n app-O0.elf > app-O0-symbols.txt
+##-nm: is the GNU symbol listing utility and reads and displays symbols from ARM object files and ELF executables
+##-n: is a numeric sort, sorts symbols by their numerical values.
+ 
