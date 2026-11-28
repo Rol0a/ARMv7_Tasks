@@ -1,0 +1,34 @@
+
+functions_O2.o:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+00000000 <add>:
+   0:	4408      	add	r0, r1
+   2:	4770      	bx	lr
+
+00000004 <multiply>:
+   4:	fb01 f000 	mul.w	r0, r1, r0
+   8:	4770      	bx	lr
+   a:	bf00      	nop
+
+0000000c <count_initialized>:
+   c:	4b02      	ldr	r3, [pc, #8]	@ (18 <count_initialized+0xc>)
+   e:	6818      	ldr	r0, [r3, #0]
+  10:	3001      	adds	r0, #1
+  12:	6018      	str	r0, [r3, #0]
+  14:	4770      	bx	lr
+  16:	bf00      	nop
+  18:	00000000 	.word	0x00000000
+			18: R_ARM_ABS32	.data
+
+0000001c <count_uninitialized>:
+  1c:	4b02      	ldr	r3, [pc, #8]	@ (28 <count_uninitialized+0xc>)
+  1e:	6818      	ldr	r0, [r3, #0]
+  20:	3001      	adds	r0, #1
+  22:	6018      	str	r0, [r3, #0]
+  24:	4770      	bx	lr
+  26:	bf00      	nop
+  28:	00000000 	.word	0x00000000
+			28: R_ARM_ABS32	.bss

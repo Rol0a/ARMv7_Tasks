@@ -1,0 +1,70 @@
+
+functions_O0.o:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+00000000 <add>:
+   0:	b480      	push	{r7}
+   2:	b083      	sub	sp, #12
+   4:	af00      	add	r7, sp, #0
+   6:	6078      	str	r0, [r7, #4]
+   8:	6039      	str	r1, [r7, #0]
+   a:	687a      	ldr	r2, [r7, #4]
+   c:	683b      	ldr	r3, [r7, #0]
+   e:	4413      	add	r3, r2
+  10:	4618      	mov	r0, r3
+  12:	370c      	adds	r7, #12
+  14:	46bd      	mov	sp, r7
+  16:	f85d 7b04 	ldr.w	r7, [sp], #4
+  1a:	4770      	bx	lr
+
+0000001c <multiply>:
+  1c:	b480      	push	{r7}
+  1e:	b083      	sub	sp, #12
+  20:	af00      	add	r7, sp, #0
+  22:	6078      	str	r0, [r7, #4]
+  24:	6039      	str	r1, [r7, #0]
+  26:	687b      	ldr	r3, [r7, #4]
+  28:	683a      	ldr	r2, [r7, #0]
+  2a:	fb02 f303 	mul.w	r3, r2, r3
+  2e:	4618      	mov	r0, r3
+  30:	370c      	adds	r7, #12
+  32:	46bd      	mov	sp, r7
+  34:	f85d 7b04 	ldr.w	r7, [sp], #4
+  38:	4770      	bx	lr
+
+0000003a <count_initialized>:
+  3a:	b480      	push	{r7}
+  3c:	af00      	add	r7, sp, #0
+  3e:	4b06      	ldr	r3, [pc, #24]	@ (58 <count_initialized+0x1e>)
+  40:	681b      	ldr	r3, [r3, #0]
+  42:	3301      	adds	r3, #1
+  44:	4a04      	ldr	r2, [pc, #16]	@ (58 <count_initialized+0x1e>)
+  46:	6013      	str	r3, [r2, #0]
+  48:	4b03      	ldr	r3, [pc, #12]	@ (58 <count_initialized+0x1e>)
+  4a:	681b      	ldr	r3, [r3, #0]
+  4c:	4618      	mov	r0, r3
+  4e:	46bd      	mov	sp, r7
+  50:	f85d 7b04 	ldr.w	r7, [sp], #4
+  54:	4770      	bx	lr
+  56:	bf00      	nop
+  58:	00000000 	.word	0x00000000
+			58: R_ARM_ABS32	.data
+
+0000005c <count_uninitialized>:
+  5c:	b480      	push	{r7}
+  5e:	af00      	add	r7, sp, #0
+  60:	4b05      	ldr	r3, [pc, #20]	@ (78 <count_uninitialized+0x1c>)
+  62:	681b      	ldr	r3, [r3, #0]
+  64:	3301      	adds	r3, #1
+  66:	4a04      	ldr	r2, [pc, #16]	@ (78 <count_uninitialized+0x1c>)
+  68:	6013      	str	r3, [r2, #0]
+  6a:	4b03      	ldr	r3, [pc, #12]	@ (78 <count_uninitialized+0x1c>)
+  6c:	681b      	ldr	r3, [r3, #0]
+  6e:	4618      	mov	r0, r3
+  70:	46bd      	mov	sp, r7
+  72:	f85d 7b04 	ldr.w	r7, [sp], #4
+  76:	4770      	bx	lr
+  78:	00000000 	.word	0x00000000
+			78: R_ARM_ABS32	.bss
