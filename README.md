@@ -45,7 +45,7 @@ Organized and created the repository to start focusing on work. Created a makefi
 - **Task:** Task 1
 - **Category:** Programming / Documentation
 
-Started and finished Task 1.
+Started and finished Task 1. Missing NOTES.md
 
 ### Session 004 — 2026-11-28
 
@@ -53,8 +53,7 @@ Started and finished Task 1.
 
 - **Date:** 2026-11-28
 - **Total Working Hours:** 3.00 h
-- **Task:** Task 1
-- **Category:** Programming / Documentation
+- **Task:** Task 2
+- **Category:** Programming
 
-Started and finished Task 1.
-
+Started and finished Task 2. Yet to write NOTES.md
