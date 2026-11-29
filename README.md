@@ -41,7 +41,7 @@ Organized and created the repository to start focusing on work. Created a makefi
 **General Information**
 
 - **Date:** 2026-11-28
-- **Total Working Hours:** 0.00 h
+- **Total Working Hours:** 4.00 h
 - **Task:** Task 1
 - **Category:** Programming / Documentation
 
