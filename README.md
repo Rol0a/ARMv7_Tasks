@@ -47,4 +47,14 @@ Organized and created the repository to start focusing on work. Created a makefi
 
 Started and finished Task 1.
 
+### Session 004 — 2026-11-28
+
+**General Information**
+
+- **Date:** 2026-11-28
+- **Total Working Hours:** 3.00 h
+- **Task:** Task 1
+- **Category:** Programming / Documentation
+
+Started and finished Task 1.
 
