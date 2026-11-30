@@ -68,3 +68,14 @@ Started and finished Task 2. Yet to write NOTES.md
 - **Category:** Programming
 
 Started and finished Task 3 and 4. Added a NOTES.md template for all tasks, yet to write my analysis in each of them.
+
+### Session 004 — 2026-11-28
+
+**General Information**
+
+- **Date:** 2026-11-28
+- **Total Working Hours:** 4.00 h
+- **Task:** Task 2
+- **Category:** Programming
+
+Started and finished Task 5. Added NOTES.md and explanation. 
