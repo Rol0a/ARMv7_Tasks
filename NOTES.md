@@ -142,6 +142,7 @@ message:
 ```
 
 The fact that Testing is an array gives problems to the linker, as it needs to store whatever is in "message". Is like having an amazon order with the right address but not know what the package is. So what the linker does is that, because the object file says so, you know the package weights an specific value (in the case of Testing that is 0x10) and it also gets an instruction that tells it to directly store the address in .rodata, so when the time to link comes, the linker opens up the package to be able to recreate it and deliver it. As optimization levels advance, it just stores it in a specific section of .rodata
+
 ---
 
 ### Comparing -O0 with -O2: does anything disappear, and why?
@@ -269,7 +270,9 @@ recfact:              //O2 complexity
 	.size	nums, 20
   ```
 The main difference is that in O2, the compiler opted for maintaining the values within the registers and avoided stack space, as well as created a loop instead of calling the function each time. 
+
 ---
+
 ### Which registers hold the arguments and the return value? Where do the fifth and sixth arguments go?
 The first four arguments use R0-R3 while arguments 5 and 6 become part of the stack.
 
@@ -285,7 +288,9 @@ sixargum:           //O2
     bx  lr             // Return sum
   ```
 As per AAPCS32 calling convention, registers 4-11 are reserved for local variables and preserved values. In O0 you can also see this, as the operations load all of the arguments into the stack frame but you can see that arguments 5 and 6 are already there.
+
 ---
+
 ### Which registers must a function preserve, and why does a function that calls another one save lr? Find a function that saves a register it never uses, and explain why.
 We see this with the function of plus1. The calling convention tells us that R4-R11 are going to be reserved for values that other functions need (callee-saved). I don't completely understand this part but I think that when a function uses BL (branch with link), the link register gets overwritten with a new return address, so it saves a register that would otherwise not be used. (?)
 ---
@@ -359,9 +364,10 @@ A switch that is large with many instructions will use a Table Branch Byte, a mo
 
 ---
 ### Analysis of a Struct in Assembler
-
 The only thing worth noting around structs, padding and so on is that they reduce the amount of storage that they use for the program.
+
 ---
+
 ### What are the type and value of x << 1 and ~x? Write functions that return x << 1 as an int and as a uint8_t, and show where the assembly reveals the difference.
 I don't know precisely. I understand that the compiler tries to fit the size of each variable it has by assigning it a specific amount of memory and not allowing it to use something else. The type of x << 1 is an int, as well as the ~x, thing is, ~x overflows the 32bit size in which is stored.
 
