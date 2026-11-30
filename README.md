@@ -58,24 +58,35 @@ Started and finished Task 1. Missing NOTES.md
 
 Started and finished Task 2. Yet to write NOTES.md
 
-### Session 004 — 2026-11-28
+### Session 005 — 2026-11-28
 
 **General Information**
 
 - **Date:** 2026-11-28
 - **Total Working Hours:** 3.00 h
-- **Task:** Task 2
+- **Task:** Task 3-4
 - **Category:** Programming
 
 Started and finished Task 3 and 4. Added a NOTES.md template for all tasks, yet to write my analysis in each of them.
 
-### Session 004 — 2026-11-28
+### Session 006 — 2026-11-28
 
 **General Information**
 
 - **Date:** 2026-11-28
 - **Total Working Hours:** 4.00 h
-- **Task:** Task 2
+- **Task:** Task 5
 - **Category:** Programming
 
 Started and finished Task 5. Added NOTES.md and explanation. 
+
+### Session 007 — 2026-11-28
+
+**General Information**
+
+- **Date:** 2026-11-28
+- **Total Working Hours:** 2.00 h
+- **Task:** Task 6
+- **Category:** Documentation/Programming
+
+Created the detailed NOTES in which I answer all the questions and finished Task 6.
