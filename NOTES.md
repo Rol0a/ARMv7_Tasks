@@ -463,4 +463,4 @@ Task 5 is just creating functions in c based on assembler code, for the explanat
 I recommend reading as backwards.s and then Task5.c for each function cronologically, as that's the way I did it.
 
 ## Summary of the task 6:
-Task 6 was designed to connect a C file with an assembly file. 
+Task 6 was designed to connect a C file with an assembly file. The script "task6.c" was heavily modified through an AI debugger as the link from assembler through C wasn't working properly. The explanation on what the functions should output was also obtained from StackOverflow and ChatGPT.

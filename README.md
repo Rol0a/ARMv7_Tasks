@@ -90,3 +90,7 @@ Started and finished Task 5. Added NOTES.md and explanation.
 - **Category:** Documentation/Programming
 
 Created the detailed NOTES in which I answer all the questions and finished Task 6.
+
+
+### Statement of Use of AI
+I hereby state that the use of AI was limited to two main functions, an interactive wikipedia to which technical questions were frequently asked, a companion debugger for functions that were hard to compile, as to explain bugs and possible fixes. The tools utilized were: Claude Code for Debugging Tools and Explanations and ChatGPT for encyclopedia-like explanations of principles.

@@ -1,5 +1,5 @@
 #include <stdint.h>
-#include "funcs.h"
+#include "task6.h"
 
 static uint32_t twice(uint32_t x)
 {
